@@ -1,7 +1,7 @@
 import './styles/Menu.css';
 import { useState, useEffect } from 'react';
 import { categories, categoryIcons, familyImages, familyIcons } from './config/MenuCategories';
-import { boissonsData, petitDejeunerBrunchData, gouterData, sucresData } from './config/MenuData';
+import { boissonsData, petitDejeunerBrunchData, gouterData, sucresData, dejeunerDinerData } from './config/MenuData';
 
 // Import additional menu data from pages for complete functionality
 // Note: dejeunerDinerData and other large datasets should be moved to config/MenuData.js
@@ -14,12 +14,9 @@ function Menu() {
   useEffect(() => {
     const handleScroll = () => {
       const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
-      const windowHeight = window.innerHeight;
-      const documentHeight = document.documentElement.scrollHeight;
       
-      // Afficher le bouton quand l'utilisateur est dans le dernier tiers de la page
-      const threshold = documentHeight - windowHeight - 200;
-      setShowScrollButton(scrollTop > threshold);
+      // Afficher le bouton dès que l'utilisateur scrolle vers le bas (300px)
+      setShowScrollButton(scrollTop > 300);
     };
 
     window.addEventListener('scroll', handleScroll);
@@ -197,6 +194,71 @@ function Menu() {
                       <div className="family-item-name">{item.name}</div>
                       <div className="family-item-price">{item.price}</div>
                       <div className="family-item-description">{item.components}</div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    );
+  };
+
+  // Fonction pour rendre le menu Déjeuner & Dîner
+  const renderDejeunerDinerMenu = (data) => {
+    const scrollToFamily = (familyKey) => {
+      const element = document.getElementById(`family-${familyKey}`);
+      if (element) {
+        element.scrollIntoView({ 
+          behavior: 'smooth',
+          block: 'start'
+        });
+      }
+    };
+
+    return (
+      <div className="boissons-container">
+        {/* Navigation rapide des familles */}
+        <div className="boissons-navigation">
+          <div className="boissons-families">
+            {Object.entries(data).map(([key, family]) => (
+              <button
+                key={key}
+                className="boissons-family-btn"
+                onClick={() => scrollToFamily(key)}
+              >
+                <div className="family-icon">
+                  <img src={familyIcons[key]} alt={family.title} />
+                </div>
+                <span className="family-name">{family.title.split(' ')[0]}</span>
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <ul className="boissons-list">
+          {Object.entries(data).map(([key, category]) => (
+            <li key={key} id={`family-${key}`} className="drink-family">
+              {/* Header de la famille */}
+              <div className="family-header">
+                <div className="family-content">
+                  <h2 className="family-title">{category.title}</h2>
+                  <p className="family-subtitle">
+                    {category.items.length} plat{category.items.length > 1 ? 's' : ''} disponible{category.items.length > 1 ? 's' : ''}
+                  </p>
+                </div>
+              </div>
+              
+              {/* Menu des plats */}
+              <div className="family-menu">
+                <div className="family-items-grid">
+                  {category.items.map((item, index) => (
+                    <div key={index} className="family-item">
+                      {item.isNew && <div className="new-badge">NEW</div>}
+                      <div className="family-item-name">{item.name}</div>
+                      <div className="family-item-price">{item.price}</div>
+                      <div className="family-item-description">{item.description}</div>
                     </div>
                   ))}
                 </div>
@@ -439,6 +501,7 @@ function Menu() {
       <div className="menu-category-content">
         {selectedCategory === 'boissons' && renderDrinksMenuItems(boissonsData)}
         {selectedCategory === 'petit-dejeuner-brunch' && renderPetitDejeunerBrunchMenu(petitDejeunerBrunchData)}
+        {selectedCategory === 'dejeuner-diner' && renderDejeunerDinerMenu(dejeunerDinerData)}
         {selectedCategory === 'gouter' && renderGouterMenu(gouterData)}
         {selectedCategory === 'sucres' && renderSucresMenu(sucresData)}
       </div>

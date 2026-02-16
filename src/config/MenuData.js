@@ -870,6 +870,88 @@ export const sucresData = {
   }
 };
 
-// Note: dejeunerDinerData would continue with similar structure for lunch/dinner items
-// For brevity, this file contains the drink and sweet menu categories
-// Additional lunch/dinner data can be imported separately if needed
+export const dejeunerDinerData = {
+  salades: {
+    title: 'SALADES FRAÎCHES',
+    items: [
+      { name: 'Salade Verte', price: '45 DHS', description: 'Laitue, tomate, concombre, oignon, vinaigrette maison' },
+      { name: 'Salade Cobb', price: '95 DHS', description: 'Poulet, bacon halal, bleu fromage, œuf, avocat, tomate' },
+      { name: 'Salade César', price: '75 DHS', description: 'Laitue romaine, parmesan, croutons, sauce César' },
+      { name: 'Salade Niçoise', price: '85 DHS', description: 'Thon, œuf, haricots, tomate, olives noires' },
+      { name: 'Salade Marocaine', price: '55 DHS', description: 'Tomate, concombre, oignon, menthe fraîche, coriandre' },
+      { name: 'Salade Feta et Pastèque', price: '75 DHS', description: 'Feta, pastèque fraîche, raisin, menthe' },
+    ]
+  },
+  soupes: {
+    title: 'SOUPES',
+    items: [
+      { name: 'Harira Marocaine', price: '45 DHS', description: 'Soupe marocaine traditionnelle avec pois chiches et lentilles' },
+      { name: 'Soupe à l\'Oignon', price: '55 DHS', description: 'Soupe à l\'oignon gratinée avec fromage' },
+      { name: 'Soupe de Legumes', price: '50 DHS', description: 'Mélange de légumes frais de saison' },
+      { name: 'Soupe de Poisson', price: '75 DHS', description: 'Soupe méditerranéenne aux fruits de mer' },
+      { name: 'Soupe Chorba', price: '50 DHS', description: 'Chorba traditionnelle avec viande et pois chiches' },
+    ]
+  },
+  sandwiches: {
+    title: 'SANDWICHES & WRAPS',
+    items: [
+      { name: 'Sandwich Poulet Grillé', price: '65 DHS', description: 'Poulet grillé, tomate, laitue, sauce aïoli' },
+      { name: 'Sandwich Kofta', price: '70 DHS', description: 'Kofta fraîchement grillée, oignon, coriandre, sauce harissa' },
+      { name: 'Wrap Végétien', price: '60 DHS', description: 'Houmous, avocat, légumes grillés, fromage frais' },
+      { name: 'Sandwich Saumon', price: '85 DHS', description: 'Saumon fumé, cream cheese, concombre, aneth' },
+      { name: 'Pastilla Poulet', price: '75 DHS', description: 'Feuille de brick, poulet, amandes, miel, cannelle' },
+    ]
+  },
+  pates: {
+    title: 'PÂTES',
+    items: [
+      { name: 'Spaghetti Bolognaise', price: '85 DHS', description: 'Pâtes, sauce bolognaise, parmesan' },
+      { name: 'Penne à la Crème', price: '80 DHS', description: 'Penne, crème fraîche, chamignons, bacon' },
+      { name: 'Pasta Carbonara', price: '85 DHS', description: 'Spaghetti, œuf, bacon halal, fromage' },
+      { name: 'Lasagne Maison', price: '95 DHS', description: 'Lasagne fait maison, sauce béchamel, fromage' },
+      { name: 'Pâtes Primavera', price: '80 DHS', description: 'Pâtes, légumes frais de saison, sauce tomate légère' },
+    ]
+  },
+  grillades: {
+    title: 'GRILLADES',
+    items: [
+      { name: 'Brochette Poulet', price: '95 DHS', description: 'Brochette de poulet grillé, oignon, poivron' },
+      { name: 'Brochette Kofta', price: '100 DHS', description: 'Kofta agneau et veau, herbes fraîches' },
+      { name: 'Côtelettes d\'Agneau', price: '140 DHS', description: 'Côtelettes d\'agneau grillées, citron, herbes' },
+      { name: 'Steak Frites', price: '120 DHS', description: 'Steak grillé, frites maison, sauce béarnaise' },
+      { name: 'Tandoori Poulet', price: '110 DHS', description: 'Poulet mariné épices tandoori, riz, légumes' },
+    ]
+  },
+  poisson: {
+    title: 'POISSON & FRUITS DE MER',
+    items: [
+      { name: 'Saumon Grillé', price: '120 DHS', description: 'Saumon frais, citron, herbes, accompagnements' },
+      { name: 'Brochette Crevettes', price: '115 DHS', description: 'Crevettes fraîches, ail, poivron, oignon' },
+      { name: 'Dorade Royale', price: '125 DHS', description: 'Dorade entière grillée, sauce citron' },
+      { name: 'Tajine Poisson', price: '110 DHS', description: 'Poisson tajine traditionnel, légumes, ras el hanout' },
+      { name: 'Calamars Grillés', price: '100 DHS', description: 'Calamar entier, citron, ail, persil' },
+    ]
+  },
+  tajines: {
+    title: 'TAJINES MAROCAINS',
+    items: [
+      { name: 'Tajine Khlii Tomate', price: '85 DHS', description: 'Khlii traditionnel, tomate, oignon, œuf' },
+      { name: 'Tajine Poulet Citron', price: '90 DHS', description: 'Poulet, citron confit, olives vertes' },
+      { name: 'Tajine Agneau Pruneaux', price: '105 DHS', description: 'Agneau, pruneaux, amandes, épices' },
+      { name: 'Tajine Végétarien', price: '75 DHS', description: 'Légumes de saison, pois chiches, herbes' },
+      { name: 'Tajine Kefta', price: '95 DHS', description: 'Kefta, tomate, oignon, œuf, harissa' },
+    ]
+  },
+  pizzas: {
+    title: 'PIZZAS',
+    items: [
+      { name: 'Pizza Margherita', price: '70 DHS', description: 'Tomate, mozzarella, basilic frais' },
+      { name: 'Pizza Carnivore', price: '90 DHS', description: 'Bacon halal, saucisses, viande hachée, fromage' },
+      { name: 'Pizza Végétienne', price: '75 DHS', description: 'Légumes grillés, oignon, poivron, fromage' },
+      { name: 'Pizza 4 Fromages', price: '85 DHS', description: 'Mozzarella, chèvre, bleu, parmesan' },
+      { name: 'Pizza BBQ Poulet', price: '85 DHS', description: 'Poulet, sauce BBQ, oignon, mozzarella' },
+    ]
+  },
+};
+
+// Note: Additional lunch/dinner data can be expanded as needed
